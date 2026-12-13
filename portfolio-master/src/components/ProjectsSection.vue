@@ -98,10 +98,19 @@
               <div class="tag-row"><span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span></div>
               <div class="project-actions">
                 <a v-if="project.live" class="button button-primary button-sm" :href="project.live" target="_blank" rel="noreferrer">Visit Site <span>↗</span></a>
-                <a class="button button-outline button-sm" :href="project.code" target="_blank" rel="noreferrer">Source <span>↗</span></a>
+                <a v-if="project.play" class="button button-outline button-sm" :href="project.play" target="_blank" rel="noreferrer">Google Play <span>↗</span></a>
+                <a v-if="project.code" class="button button-outline button-sm" :href="project.code" target="_blank" rel="noreferrer">Source <span>↗</span></a>
               </div>
+              <p v-if="project.note" class="mini-note">{{ project.note }}</p>
             </div>
           </article>
+        </div>
+        <div class="play-shelf">
+          <p class="hand">Also on Google Play</p>
+          <div class="play-shelf-list">
+            <a v-for="app in playApps" :key="app.id" class="tag play-chip" :href="`https://play.google.com/store/apps/details?id=${app.id}`" target="_blank" rel="noreferrer">{{ app.name }} <span>↗</span></a>
+            <a class="play-all" :href="playDeveloper" target="_blank" rel="noreferrer">All my apps on Google Play <span>↗</span></a>
+          </div>
         </div>
         <p class="project-note">Most repositories are private. Access is available for review on request.</p>
       </div>
@@ -129,6 +138,7 @@ interface FeaturedProject {
   note?: string;
 }
 
+const lgShot = (name: string, alt: string) => ({ src: `/projects/lucigra/${name}.webp`, full: `/projects/lucigra/${name}-1080.webp`, alt });
 const nfShot = (name: string, alt: string) => ({ src: `/projects/notefusion/${name}.webp`, full: `/projects/notefusion/${name}-1080.webp`, alt });
 
 const featured: FeaturedProject[] = [
@@ -167,17 +177,37 @@ const featured: FeaturedProject[] = [
     screens: ['/projects/screens/ar1-home.webp', '/projects/screens/ar1-leaderboard.webp'],
   },
   {
+    name: 'Lucigra',
+    logo: '/projects/logos/lucigra.png',
+    kind: 'Tracing & Hand Lettering App',
+    description: 'Lays lettering, lessons or your own photos over the phone’s camera view, so you can trace them onto real paper at the exact size you need. A sign bigger than one sheet is split into overlapping pages to trace or print at full size, lessons teach single-stroke capitals one stroke at a time, and any photo becomes a clean outline on the phone. No server and no account: everything stays on the device.',
+    short: 'Lays lettering, lessons or your photos over the camera view, to trace onto real paper.',
+    role: 'Built end to end: lettering and tiling engine, on-device line art, paywall and store release',
+    tags: ['React Native · Expo', 'TypeScript', 'On-device imaging', 'RevenueCat'],
+    live: '',
+    code: 'https://github.com/Gbohunmifrancis/lucigra',
+    annotation: 'pencil,<br />meet camera',
+    play: 'https://play.google.com/store/apps/details?id=com.lucigra.app',
+    gallery: [
+      lgShot('trace', 'Lucigra: trace lettering onto real paper'),
+      lgShot('big-signs', 'Lucigra: any size, even a shop window'),
+      lgShot('lettering', 'Lucigra: your words, to the millimetre'),
+      lgShot('lessons', 'Lucigra: learn hand lettering, one stroke at a time'),
+      lgShot('photo-outline', 'Lucigra: any photo, as an outline'),
+    ],
+  },
+  {
     name: 'Heartpact',
     logo: '/projects/logos/heartpact.svg',
     kind: 'Couples App · formerly 2gether',
-    description: 'Keep your promises to each other: dares, hearts and a small daily ritual, for two. The phone camera counts every rep of a dare, one question a day shows your partner’s answer once you have answered too, and games like draw and guess keep you playing even apart. It began as 2gether, which still runs on the web as Twogether.',
+    description: 'Keep your promises to each other: dares, hearts and a small daily ritual, for two. The phone camera counts every rep of a dare, one question a day shows your partner’s answer once you have answered too, and games like draw and guess keep you playing even apart. It began as 2gether, which still runs on the web as Twogether. On Android and on the web.',
     short: 'Dares, hearts and a daily ritual for two, with the camera counting every rep.',
     role: 'Built end to end: .NET API, real-time hubs, Android app and web app',
     tags: ['Kotlin · Android', 'MediaPipe pose', '.NET 10', 'SignalR'],
     live: 'https://twogether-omega-three.vercel.app',
     code: 'https://github.com/Gbohunmifrancis/2gether',
     annotation: 'just the<br />two of you',
-    note: 'The Android app is on its way to Google Play; the web app is live.',
+    play: 'https://play.google.com/store/apps/details?id=app.heartpact',
     shotRatio: '4 / 5',
     banner: { src: '/projects/heartpact/banner.webp', full: '/projects/heartpact/banner-full.webp', alt: 'Heartpact: keep your promises to each other' },
     gallery: [
@@ -188,22 +218,44 @@ const featured: FeaturedProject[] = [
     ],
   },
   {
-    name: 'Glazion v2',
+    name: 'Glazion',
     logo: '/projects/logos/glazion.svg',
-    kind: 'Ceramic Glaze Platform API',
-    description: 'The API behind a glaze research platform for ceramicists: recipes and UMF chemistry, test-tile photo capture straight to cloud storage, admin review, an assistant, and a search that shows what a recipe will look like once fired.',
-    short: 'The API behind a glaze research platform: recipes, chemistry, photo capture and search.',
+    kind: 'Ceramic Glaze Platform',
+    description: 'Shows potters how a glaze is likely to fire before they mix a test batch. Enter a recipe and it finds photographs of real fired test tiles with the closest chemistry. I build the API behind it: recipes and UMF chemistry, test-tile photo capture straight to cloud storage, admin review, an assistant, and the recipe-to-image search. Now live on the web and on Android.',
+    short: 'Shows potters real fired tiles close to their glaze recipe. I build the API behind it.',
     role: 'Backend engineer: .NET 10 API, storage, chemistry and search',
     tags: ['.NET 10', 'PostgreSQL', 'Cloudflare R2', 'Vector search'],
-    live: '',
+    live: 'https://glazion-main.vercel.app',
     code: 'https://github.com/Gbohunmifrancis/Glazion-v2',
     annotation: 'chemistry<br />meets photos',
-    note: 'Not public yet, so there is no site to visit.',
+    play: 'https://play.google.com/store/apps/details?id=studio.glazion.app',
   },
 ];
 
-const more = [
+interface MiniProject {
+  name: string;
+  logo: string;
+  description: string;
+  tags: string[];
+  live: string;
+  code?: string;
+  play?: string;
+  note?: string;
+}
+
+const more: MiniProject[] = [
+  { name: 'Aria Ride', logo: '/projects/logos/aria-ride.png', description: 'Carpooling for commuters in Nigeria: verified drivers and riders, seats paid for through Paystack, a boarding PIN, live trip tracking, a safety desk and daily driver payouts from a ledger.', tags: ['.NET 10', 'React Native · Expo', 'Paystack', 'PostgreSQL'], live: '', note: 'In development.' },
   { name: 'Recchx', logo: '/projects/logos/recchx.png', description: 'A safety network for the people you love: circles, live location, safe-arrival check-ins and covert SOS alerts that still work offline.', tags: ['.NET 8', 'React Native', 'SignalR'], live: '', code: 'https://github.com/GbohunmiFrancis/Recchx' },
-  { name: 'SBZ Farms', logo: '/projects/sbz-logo.png', description: 'A poultry farm operations system for birds, eggs, feed, sales, payroll, alerts and audit trails in one source of truth.', tags: ['.NET 10', 'CQRS', 'PostgreSQL'], live: 'https://sbz-fms-web.vercel.app', code: 'https://github.com/GbohunmiFrancis/sbz-' },
+  { name: 'SBZ Farms', logo: '/projects/sbz-logo.png', description: 'A poultry farm operations system for birds, eggs, feed, sales, payroll, alerts and audit trails in one source of truth.', tags: ['.NET 10', 'CQRS', 'PostgreSQL'], live: 'https://sbz-fms-web.vercel.app', play: 'https://play.google.com/store/apps/details?id=com.sbzdevelopment.fms', code: 'https://github.com/GbohunmiFrancis/sbz-' },
+];
+
+const playDeveloper = 'https://play.google.com/store/apps/dev?id=8662250446418467929';
+const playApps = [
+  { name: 'Kerfline: Estimates & Invoices', id: 'app.jobquote' },
+  { name: 'Tallyback: Settlement Finder', id: 'com.tallyback.com' },
+  { name: 'Shey You Sabi? Naija Trivia', id: 'ng.sheyyousabi.app' },
+  { name: 'Sweet Swap Kingdom', id: 'tech.devfrancis.sweetswap' },
+  { name: 'Merge Bistro', id: 'tech.devfrancis.mergebistro' },
+  { name: 'Food Truck Tycoon', id: 'tech.devfrancis.foodtrucktycoon' },
 ];
 </script>
