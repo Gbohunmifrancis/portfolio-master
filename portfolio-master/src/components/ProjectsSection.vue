@@ -166,7 +166,7 @@ const featured: FeaturedProject[] = [
     name: 'NoteFusion',
     logo: '/projects/logos/notefusion.png',
     kind: 'Music Transcription App',
-    description: 'Listens to humming, singing, a choir or a song link and writes it out as movable-do Tonic Solfa and staff notation. Around it: SATB parts to learn, the song’s own band under your solfa, a daily practice path, hundreds of hymns offline and a shared choir library. On the web and on Android.',
+    description: 'Listens to humming, singing, a choir or a song link and writes it out as movable-do Tonic Solfa and staff notation. Around it: SATB parts to learn, the song’s own band under your solfa, a daily practice path, hundreds of hymns offline and a shared choir library. On the web and on Android, with 1,300+ users in 10+ countries and 900+ transcriptions a month.',
     short: 'Turns humming, singing or a song link into Tonic Solfa and staff notation.',
     role: 'Built end to end: .NET API, Python ML worker, website and Android app',
     tags: ['.NET 10', 'Python · FastAPI', 'React Native · Expo', 'PostgreSQL'],
