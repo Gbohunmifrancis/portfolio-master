@@ -7,7 +7,7 @@
       </div>
 
       <div class="project-list">
-        <article v-for="(project, index) in featured" :key="project.name" class="project-card" :class="{ 'has-gallery': project.gallery }" :style="project.shotRatio ? { '--shot-ratio': project.shotRatio } : undefined">
+        <article v-for="(project, index) in featured" :key="project.name" v-show="expanded || index < previewCount" class="project-card" :class="{ 'has-gallery': project.gallery }" :style="project.shotRatio ? { '--shot-ratio': project.shotRatio } : undefined">
           <div class="project-copy">
             <span class="project-num">0{{ index + 1 }}</span>
             <div class="project-title">
@@ -87,7 +87,7 @@
         </article>
       </div>
 
-      <div class="more-work">
+      <div v-show="expanded" id="more-projects" class="more-work">
         <h3 class="underline-title">More Work</h3>
         <div class="more-grid">
           <article v-for="project in more" :key="project.name" class="mini-card">
@@ -105,6 +105,15 @@
             </div>
           </article>
         </div>
+      </div>
+
+      <div class="projects-more">
+        <button class="button button-outline" type="button" :aria-expanded="expanded" aria-controls="more-projects" @click="toggle">
+          {{ expanded ? 'Show fewer projects' : `See ${hiddenCount} more projects` }} <span>{{ expanded ? '↑' : '↓' }}</span>
+        </button>
+      </div>
+
+      <div class="projects-foot">
         <div class="play-shelf">
           <p class="hand">Also on Google Play</p>
           <div class="play-shelf-list">
@@ -119,6 +128,17 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick, ref } from 'vue';
+
+const previewCount = 3;
+const expanded = ref(false);
+const toggle = async () => {
+  expanded.value = !expanded.value;
+  if (expanded.value) return;
+  await nextTick();
+  document.getElementById('projects')?.scrollIntoView({ block: 'start' });
+};
+
 interface FeaturedProject {
   name: string;
   logo: string;
@@ -249,11 +269,12 @@ const more: MiniProject[] = [
   { name: 'SBZ Farms', logo: '/projects/sbz-logo.png', description: 'A poultry farm operations system for birds, eggs, feed, sales, payroll, alerts and audit trails in one source of truth.', tags: ['.NET 10', 'CQRS', 'PostgreSQL'], live: 'https://sbz-fms-web.vercel.app', play: 'https://play.google.com/store/apps/details?id=com.sbzdevelopment.fms', code: 'https://github.com/GbohunmiFrancis/sbz-' },
 ];
 
+const hiddenCount = featured.length - previewCount + more.length;
+
 const playDeveloper = 'https://play.google.com/store/apps/dev?id=8662250446418467929';
 const playApps = [
   { name: 'Kerfline: Estimates & Invoices', id: 'app.jobquote' },
   { name: 'Tallyback: Settlement Finder', id: 'com.tallyback.com' },
-  { name: 'Shey You Sabi? Naija Trivia', id: 'ng.sheyyousabi.app' },
   { name: 'Sweet Swap Kingdom', id: 'tech.devfrancis.sweetswap' },
   { name: 'Merge Bistro', id: 'tech.devfrancis.mergebistro' },
   { name: 'Food Truck Tycoon', id: 'tech.devfrancis.foodtrucktycoon' },

@@ -270,7 +270,9 @@ p { margin: 0; }
 .mini-card .tag-row { margin-top: 1.4rem; }
 .mini-card .project-actions { margin-top: 1.8rem; }
 .mini-card .mini-note { color: var(--muted); font-size: 1.45rem; font-weight: 700; margin-top: 1.4rem; }
-.play-shelf { margin-top: 4rem; }
+.projects-more { display: flex; justify-content: center; margin-top: 5.6rem; }
+.projects-foot { margin-top: 5.6rem; }
+.play-shelf { margin-top: 0; }
 .play-shelf .hand { font-size: 2.4rem; margin-bottom: 1.4rem; }
 .play-shelf-list { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.2rem; }
 .play-chip { transition: transform 0.2s ease, box-shadow 0.2s ease; }
