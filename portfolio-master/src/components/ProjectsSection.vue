@@ -239,7 +239,7 @@ const featured: FeaturedProject[] = [
   },
   {
     name: 'Glazion',
-    logo: '/projects/logos/glazion.svg',
+    logo: '/projects/logos/glazion.png',
     kind: 'Ceramic Glaze Platform',
     description: 'Shows potters how a glaze is likely to fire before they mix a test batch. Enter a recipe and it finds photographs of real fired test tiles with the closest chemistry. I build the API behind it: recipes and UMF chemistry, test-tile photo capture straight to cloud storage, admin review, an assistant, and the recipe-to-image search. Now live on the web and on Android.',
     short: 'Shows potters real fired tiles close to their glaze recipe. I build the API behind it.',
