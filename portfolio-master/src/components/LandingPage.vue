@@ -23,7 +23,7 @@
             <div><dt>Status</dt><dd>Available <i aria-hidden="true"></i></dd></div>
           </dl>
         </div>
-        <p class="sticky-note">6 products built, and counting!</p>
+        <p class="sticky-note">12 apps on Google Play, and counting!</p>
       </div>
     </div>
   </section>

@@ -6,7 +6,7 @@
         <p class="lead">A few things I can point to, not just talk about.</p>
       </div>
       <div ref="statsRow" class="proof-items">
-        <div class="proof-item"><strong>{{ built }}</strong><span>Products built from idea to production</span></div>
+        <div class="proof-item"><strong>{{ built }}</strong><span>Apps shipped to Google Play</span></div>
         <div class="proof-item"><strong>{{ teams }}</strong><span>Teams shipped with in fintech, ERP and edtech</span></div>
         <div class="proof-item"><strong>.NET</strong><span>Core stack, with TypeScript and Python</span></div>
         <div class="proof-item"><strong>B.Tech</strong><span>Statistics, Federal University of Technology, Akure</span></div>
@@ -48,6 +48,6 @@ const principles = [
 ];
 
 const statsRow = ref<HTMLElement | null>(null);
-const built = useCountUp(statsRow, 6);
+const built = useCountUp(statsRow, 12);
 const teams = useCountUp(statsRow, 3);
 </script>
