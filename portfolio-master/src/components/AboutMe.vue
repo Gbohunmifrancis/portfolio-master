@@ -48,6 +48,6 @@ const principles = [
 ];
 
 const statsRow = ref<HTMLElement | null>(null);
-const built = useCountUp(statsRow, 12);
+const built = useCountUp(statsRow, 11);
 const teams = useCountUp(statsRow, 3);
 </script>
