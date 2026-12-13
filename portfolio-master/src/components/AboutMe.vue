@@ -6,7 +6,7 @@
         <p class="lead">A few things I can point to, not just talk about.</p>
       </div>
       <div ref="statsRow" class="proof-items">
-        <div class="proof-item"><strong>{{ built }}</strong><span>Apps shipped to Google Play</span></div>
+        <div class="proof-item"><strong>{{ users.toLocaleString('en-US') }}+</strong><span>People using NoteFusion, in 10+ countries</span></div>
         <div class="proof-item"><strong>{{ teams }}</strong><span>Teams shipped with in fintech, ERP and edtech</span></div>
         <div class="proof-item"><strong>.NET</strong><span>Core stack, with TypeScript and Python</span></div>
         <div class="proof-item"><strong>B.Tech</strong><span>Statistics, Federal University of Technology, Akure</span></div>
@@ -48,6 +48,6 @@ const principles = [
 ];
 
 const statsRow = ref<HTMLElement | null>(null);
-const built = useCountUp(statsRow, 11);
+const users = useCountUp(statsRow, 1300);
 const teams = useCountUp(statsRow, 3);
 </script>
